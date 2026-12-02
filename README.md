@@ -32,7 +32,11 @@ Explore SysSage's end-to-end workflow, including system startup,
 the interactive chat interface, live system queries, and historical
 incident investigation using collected system evidence.
 
-SYSTEM_OVERVIEW_VIDEO_ATTACHMENT_URL
+
+
+https://github.com/user-attachments/assets/66908d95-897a-457c-80f2-0eb61ca2bd7d
+
+
 
 **[Download Original-Quality Video](demos/system-overview.mp4)**
 
@@ -43,7 +47,11 @@ SysSage. An unexpected interruption in movie playback and loss of
 access to shared files motivated the development of an intelligent,
 evidence-driven Linux troubleshooting system.
 
-INCIDENT_VIDEO_ATTACHMENT_URL
+
+
+https://github.com/user-attachments/assets/49eb4cfb-e60c-4bf4-a663-2488d9719e10
+
+
 
 **Root Cause Identified:** Using collected system evidence, SysSage
 identified memory exhaustion as the underlying cause, which led to
