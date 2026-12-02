@@ -22,29 +22,43 @@ Historical questions use recorded time windows; current-state questions use rest
 
 ## Demo
 
-The [demos folder](demos/) contains the incident recording below. The general walkthrough is still planned.
+The following demonstrations showcase SysSage's capabilities through
+a general system walkthrough and the real-world incident that inspired
+its development.
 
 ### General System Walkthrough
 
-Planned walkthrough: start SysSage, open the UI, ask a live question, and investigate a recorded time window.
+Explore SysSage's end-to-end workflow, including system startup,
+the interactive chat interface, live system queries, and historical
+incident investigation using collected system evidence.
 
-**Video location:** [demos/](demos/) - `system-overview.mp4`
+SYSTEM_OVERVIEW_VIDEO_ATTACHMENT_URL
 
-[TO BE PROVIDED: system overview recording at demos/system-overview.mp4]
+**[Download Original-Quality Video](demos/system-overview.mp4)**
 
 ### From Movie Playback to Root-Cause Investigation
 
-The collector ran on the affected server and preserved its system evidence in SQLite. I transferred that database to this GPU-equipped Linux machine to run Ollama and analyze the recorded incident.
+This demonstration revisits the real-world incident that inspired
+SysSage. An unexpected interruption in movie playback and loss of
+access to shared files motivated the development of an intelligent,
+evidence-driven Linux troubleshooting system.
 
-The recording follows memory exhaustion -> kernel OOM kill of `smbd` (Samba) -> lost SMB file sharing, while SSH remains available. See the [seven-question investigation](docs/QUESTIONS.md#example-investigation-interrupted-movie-access).
+INCIDENT_VIDEO_ATTACHMENT_URL
 
-<video controls preload="metadata" width="100%" src="demos/movie-unreachable-incident.mp4">
-  <a href="demos/movie-unreachable-incident.mp4">Watch the movie-access incident investigation (MP4)</a>
-</video>
+**Root Cause Identified:** Using collected system evidence, SysSage
+identified memory exhaustion as the underlying cause, which led to
+the kernel terminating the Samba process (`smbd`), making SMB file
+sharing unavailable while SSH remained accessible.
 
-[Watch the incident investigation (MP4)](demos/movie-unreachable-incident.mp4)
+**[Download Original-Quality Video](demos/movie-unreachable-incident.mp4)** 
+<!-- | -->
+<!-- **[Seven-Question Investigation](docs/QUESTIONS.md#example-investigation-interrupted-movie-access)** -->
 
-The player works in Markdown viewers that allow HTML video; the link opens the recording separately. For GitHub publishing, this 692 MiB original exceeds the 100 MiB regular Git file limit and GitHub's video-attachment limits. Use a smaller video attachment or a hosted video URL for GitHub inline playback.
+---
+
+The embedded videos are compressed for convenient playback.
+Both original-quality and compressed recordings are available
+in the [demos](demos/) directory.
 
 ## System Architecture
 
