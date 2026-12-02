@@ -1,0 +1,5 @@
+NAME="Fake Linux"
+VERSION="1.0"
+ID=fake
+PRETTY_NAME="Fake Linux 1.0 (Testing)"
+VERSION_ID="1.0"

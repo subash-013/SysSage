@@ -1,0 +1,9 @@
+processor	: 0
+vendor_id	: GenuineIntel
+model name	: Fake CPU
+processor	: 1
+vendor_id	: GenuineIntel
+processor	: 2
+vendor_id	: GenuineIntel
+processor	: 3
+vendor_id	: GenuineIntel

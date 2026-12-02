@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="420" viewBox="0 0 1000 420" role="img" aria-labelledby="title description">
+  <title id="title">SysSage system architecture</title>
+  <desc id="description">Linux system sources feed the C++ collector, which is the sole writer of the events database. FastAPI reads events, reads and writes chat storage, communicates with local Ollama, and serves the React browser UI over HTTP and server-sent events.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#334155"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: Arial, sans-serif; fill: #0f172a; }
+    .box { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.5; }
+    .storage { fill: #f0fdf4; stroke: #15803d; stroke-width: 1.5; }
+    .host { fill: #f8fafc; stroke: #64748b; stroke-width: 1.5; }
+    .heading { font-size: 19px; font-weight: 600; text-anchor: middle; }
+    .detail { font-size: 15px; text-anchor: middle; fill: #475569; }
+    .label { font-size: 15px; fill: #334155; }
+    .flow { fill: none; stroke: #334155; stroke-width: 1.8; marker-end: url(#arrow); }
+    .both { marker-start: url(#arrow); }
+  </style>
+  <rect width="1000" height="420" fill="#ffffff"/>
+
+  <path class="flow both" d="M220 85 H340"/>
+  <text class="label" x="244" y="71">HTTP/SSE</text>
+  <path class="flow both" d="M590 85 H720"/>
+  <text class="label" x="617" y="71">Local HTTP</text>
+  <path class="flow both" d="M340 105 H245 V305 H120 V330"/>
+  <text class="label" x="135" y="180">Read-only</text>
+  <text class="label" x="135" y="202">live probes</text>
+  <path class="flow" d="M390 210 V120"/>
+  <text class="label" x="403" y="180">Read only</text>
+  <path class="flow both" d="M550 120 V160 H670 V210"/>
+  <text class="label" x="680" y="185">Chat read/write</text>
+  <path class="flow" d="M390 330 V280"/>
+  <text class="label" x="403" y="313">Single writer</text>
+  <path class="flow" d="M220 365 H260"/>
+
+  <rect class="box" x="20" y="50" width="200" height="70" rx="10"/>
+  <text class="heading" x="120" y="79">Browser UI</text>
+  <text class="detail" x="120" y="102">React / TypeScript</text>
+
+  <rect class="box" x="340" y="50" width="250" height="70" rx="10"/>
+  <text class="heading" x="465" y="79">FastAPI backend</text>
+  <text class="detail" x="465" y="102">Evidence + bounded live probes</text>
+
+  <rect class="box" x="720" y="50" width="250" height="70" rx="10"/>
+  <text class="heading" x="845" y="79">Local Ollama</text>
+  <text class="detail" x="845" y="102">Tool-calling language model</text>
+
+  <rect class="storage" x="280" y="210" width="220" height="70" rx="10"/>
+  <text class="heading" x="390" y="239">events.db</text>
+  <text class="detail" x="390" y="262">Recorded events + metrics</text>
+
+  <rect class="storage" x="560" y="210" width="220" height="70" rx="10"/>
+  <text class="heading" x="670" y="239">chat.db</text>
+  <text class="detail" x="670" y="262">Sessions + messages</text>
+
+  <rect class="host" x="20" y="330" width="200" height="70" rx="10"/>
+  <text class="heading" x="120" y="359">Linux sources</text>
+  <text class="detail" x="120" y="382">Kernel files + system APIs</text>
+
+  <rect class="box" x="260" y="330" width="240" height="70" rx="10"/>
+  <text class="heading" x="380" y="359">C++ collector daemon</text>
+  <text class="detail" x="380" y="382">No network port</text>
+</svg>

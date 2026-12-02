@@ -1,0 +1,121 @@
+# SysSage unified configuration.
+#
+# Edit this template before first installation; afterward edit /etc/syssage/config.toml.
+# Managed startup preserves and reads the installed file, not later template changes.
+# Relative paths are resolved against the directory of the selected configuration file.
+# `./start.sh check-config` checks application settings without starting services.
+# Daemon-specific tuning values are checked by the daemon when it loads configuration.
+
+# ---------------------------------------------------------------------------------------------
+# Application
+# ---------------------------------------------------------------------------------------------
+[application]
+environment = "production"      # "production" or "development"
+timezone = "Asia/Kolkata"       # IANA zone used to read "last night", "yesterday", "3pm", ...
+
+# ---------------------------------------------------------------------------------------------
+# Network: hosts and ports. The daemon is a worker without a network port.
+# ---------------------------------------------------------------------------------------------
+[server]
+backend_host = "0.0.0.0"        # 0.0.0.0 = all interfaces, 127.0.0.1 = this machine only
+backend_port = 9701             # API and, when frontend_dist_dir is set, the web UI
+public_url = "http://127.0.0.1:9701"   # advertised browser address printed by start.sh
+frontend_mode = "built"         # managed services require "built"; use npm run dev for Vite
+frontend_dev_port = 9702        # used only when frontend_mode = "dev"
+frontend_dist_dir = "frontend/dist"    # built UI served by the backend ("" disables serving)
+cors_origins = ["http://localhost:9702"]   # browser origins allowed to call the API directly
+
+# ---------------------------------------------------------------------------------------------
+# Database. SQLite is an embedded file database, so there is no host, port or credential.
+# ---------------------------------------------------------------------------------------------
+[database]
+events_db_path = "/var/lib/syssage/events.db"   # written by the daemon, read-only for the backend
+chat_db_path = "/var/lib/syssage/chat.db"       # chat sessions and messages
+auto_setup = true                  # true: start.sh creates directories and applies schemas
+
+# ---------------------------------------------------------------------------------------------
+# Logging. Every component writes to the terminal AND to <directory>/<component>.log
+# (start.log, backend.log, daemon.log), each rotated by the two limits below.
+# ---------------------------------------------------------------------------------------------
+[logging]
+level = "INFO"                  # DEBUG, INFO, WARN, ERROR or FATAL
+directory = "logs"
+max_file_size = "10MB"          # rotate when a file exceeds this (KB, MB or GB)
+max_backup_files = 5            # rotated files kept per component
+
+# ---------------------------------------------------------------------------------------------
+# External services. SysSage answers with a local Ollama model; no API key or account is
+# required, so there are no secrets to fill in. Install Ollama and run
+#   ollama pull <ollama_model>
+# before asking questions.
+# ---------------------------------------------------------------------------------------------
+[llm]
+ollama_host = "http://127.0.0.1:11434"
+ollama_model = "llama3.3:70b"   # any Ollama model that supports tool calling
+ollama_num_ctx = 8192           # model context window in tokens
+ollama_concurrency = 1          # simultaneous model requests
+timeout_s = 300                 # seconds to wait for one model reply
+use_dspy = true                 # use DSPy for time-window extraction and question routing
+
+# ---------------------------------------------------------------------------------------------
+# Backend behaviour
+# ---------------------------------------------------------------------------------------------
+[backend]
+history_turns_messages = 6      # earlier chat messages sent to the model with each question
+max_tool_steps = 3              # model tool-call rounds per question
+max_message_chars = 2000        # longest accepted question
+heartbeat_s = 15                # idle keep-alive interval of the answer stream
+
+# ---------------------------------------------------------------------------------------------
+# Bootstrap (start.sh)
+# ---------------------------------------------------------------------------------------------
+[bootstrap]
+install_system_packages = true  # allow apt-get (root or passwordless sudo) for missing packages
+tmux_session_name = "syssage"   # backend tmux session; letters, numbers, underscores, hyphens
+
+# ---------------------------------------------------------------------------------------------
+# Data retention, shared by the daemon (deletes old rows) and the backend (answers within it)
+# ---------------------------------------------------------------------------------------------
+[retention_days]
+events = 14
+metrics = 30
+
+# ---------------------------------------------------------------------------------------------
+# Daemon (C++ collector). Only change these to tune what is recorded.
+# ---------------------------------------------------------------------------------------------
+[daemon]
+proc_root = "/proc"
+sys_root = "/sys"
+# queue_capacity = 10000        # writer queue bound (records)
+# heartbeat_interval_s = 300    # interval of the "daemon heartbeat" log line
+
+[intervals_s]
+sample = 5                      # cpu, memory, pressure, disk I/O, network
+processes = 10
+disk_usage = 60
+failed_units = 30
+diagnostics = 60                # extended per-entity history (minimum 10)
+
+[triggers]
+cooldown_s = 300
+cpu_high_pct = 90               # sustained for cpu_high_samples
+cpu_high_samples = 6
+mem_avail_low_pct = 10          # MemAvailable below this percentage
+mem_low_samples = 3
+psi_cpu_some = 40
+psi_mem_some = 20
+psi_io_some = 40
+psi_samples = 3
+disk_used_pct = 90
+disk_cooldown_s = 3600
+
+[network]
+exclude_prefixes = ["lo", "veth", "docker", "br-", "virbr"]   # interfaces the daemon ignores
+
+[disk]
+include_dm = false              # also report dm-* (LVM, dm-crypt) devices
+
+[journal]
+dedup_window_s = 10
+rate_limit_per_unit_per_min = 50
+security_identifiers = ["sshd", "sudo", "su", "login"]

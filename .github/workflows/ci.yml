@@ -1,0 +1,57 @@
+name: ci
+on: [push, pull_request]
+
+jobs:
+  config-and-scripts:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python3 backend/app/config_file.py validate config.toml
+      - run: for script in start.sh deploy/*.sh; do bash -n "$script" || exit; done
+
+  daemon:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y build-essential cmake libsystemd-dev libsqlite3-dev clang-format clang-tidy
+      - run: clang-format --dry-run --Werror $(find daemon/include daemon/src daemon/tests -name '*.?pp')
+      - run: cmake -S daemon -B daemon/build -DCMAKE_BUILD_TYPE=Release
+      - run: cmake --build daemon/build -j
+      - run: ctest --test-dir daemon/build --output-on-failure
+      - run: cmake -S daemon -B daemon/build-asan -DSYSSAGE_SANITIZE=ON -DCMAKE_BUILD_TYPE=Debug
+      - run: cmake --build daemon/build-asan -j && ctest --test-dir daemon/build-asan --output-on-failure
+
+  backend:
+    runs-on: ubuntu-22.04
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: sudo apt-get update && sudo apt-get install -y tmux
+      - run: pip install -e ".[dev]"
+      - run: ruff check . && ruff format --check .
+      - run: mypy --strict app
+      - run: pytest --cov=app --cov-fail-under=80
+
+  frontend:
+    runs-on: ubuntu-22.04
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
